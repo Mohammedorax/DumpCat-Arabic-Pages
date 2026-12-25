@@ -1,3 +1,7 @@
+@font-face{font-family:"SA Hazm";src:url("fonts/SAHazm-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"SA Hazm";src:url("fonts/SAHazm-Medium.ttf") format("truetype");font-style:normal;font-weight:500 599;font-display:swap}
+@font-face{font-family:"SA Hazm";src:url("fonts/SAHazm-Bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
+:root{--hazm:"SA Hazm","Segoe UI",Tahoma,Arial,sans-serif}
 :root{--blue:#0069d9;--ink:#092958;--red:#e51928;--line:#d8e6f6;--muted:#435d7e;scroll-behavior:smooth;scroll-padding-top:92px}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:16px/1.75 "Segoe UI",Tahoma,Arial,sans-serif}
@@ -36,3 +40,6 @@ dialog{padding:0;border:none;border-radius:15px;width:min(96vw,1440px);max-width
 #menu{display:none}
 @media(max-width:850px){#menu{display:grid;place-items:center;width:36px;height:40px;order:3}.small{margin-right:auto}nav.open{display:grid;position:absolute;top:100%;right:0;left:0;background:white;padding:15px 5%;border-block:1px solid var(--line)}nav a{padding-block:6px}}
 @media(max-width:380px){.small{padding:6px 8px;font-size:13px}.small svg{display:none}.brand{font-size:18px}.brand img{width:32px;height:32px}.tabs button{font-size:12px;padding:6px}.copy .btn{font-size:13px;padding:9px}.copy h1{font-size:37px}}
+
+body,.brand,.tag bdi,.engines b,code,input,button,select,output{font-family:var(--hazm)}.brand,.engines b{letter-spacing:normal}.copy h1{line-height:1.32}.brand b{font-weight:700}.copy p{line-height:1.85}
+nav a,.tabs button,.tag,.proof span,form label{font-weight:500}body{word-spacing:.05em}
