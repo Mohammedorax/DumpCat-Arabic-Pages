@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DumpCat العربية | النسخ الاحتياطي واستعادة قواعد البيانات</title>
 <meta name="description" content="جدولة النسخ الاحتياطي، والتحقق من سلامته واستعادة قواعد البيانات على خادمك مع DumpCat العربية.">
-<link rel="icon" href="logo.svg">
+<link rel="icon" href="logo.svg?v=orax">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
 <style>
@@ -14,7 +14,7 @@ a{color:inherit;text-decoration:none}header{position:fixed;inset:0 0 auto;z-inde
 .wrap{width:min(1220px,92%);margin:auto;border-inline:var(--rule)}
 .bar,.brand,nav,.actions,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .bar,footer{direction:ltr;padding:16px 2.6%}.brand{gap:10px;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-1px}
-.mark{width:32px;height:32px;background:var(--ink);display:grid;place-items:center}.mark img{width:29px}
+.mark{width:32px;height:32px;background:var(--ink);display:grid;place-items:center}.mark img{width:32px;height:32px}.brand img{filter:none;mix-blend-mode:normal;opacity:1}
 nav,.tag,small,.badge,.mock,.idx,footer{font:500 11px/1.65 var(--mono);letter-spacing:.095em;text-transform:uppercase}
 nav{gap:30px;font-size:10px}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .btn,button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;border:1px solid var(--ink);background:var(--paper);font:600 14px/1.5 'IBM Plex Sans Arabic',Tahoma;color:var(--ink);cursor:pointer;transition:background .16s ease-out,color .16s ease-out}
@@ -63,7 +63,7 @@ footer img{width:32px;mix-blend-mode:luminosity;opacity:.9}footer img:hover{mix-
 </style></head>
 <body id="home">
 <svg aria-hidden="true" class="wall"><defs><pattern id="tiles" width="640" height="480" patternUnits="userSpaceOnUse"><rect width="640" height="480" fill="#f7f7f5"/><path d="M0 0H640V480H0Z M0 160H640M0 400H640M160 0V400M480 0V480M160 80H480M320 80V160M80 160V400M480 320H640M160 320H320V400M240 400V480M560 0V160" stroke="#3a3a38" stroke-opacity=".3" stroke-width=".5" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#tiles)"/></svg>
-<header><div class="bar wrap"><a class="brand" href="#home"><span class="mark"><img src="logo.svg" alt=""></span>DumpCat</a>
+<header><div class="bar wrap"><a class="brand" href="#home"><span class="mark"><img src="logo.svg?v=orax" alt=""></span>DumpCat</a>
 <nav><a href="#features">01. المزايا</a><a href="#checks">02. الاختبارات</a><a href="#plan">03. التخطيط</a></nav>
 <div class="actions"><a class="btn" href="#checks">نتائج الاختبار</a><a class="btn solid" href="#plan">خطّط للنسخ ↙</a></div></div></header>
 <main class="wrap"><section class="hero"><div class="intro"><span class="badge">V1.9.0 / ARABIC EDITION</span>
@@ -106,7 +106,7 @@ footer img{width:32px;mix-blend-mode:luminosity;opacity:.9}footer img:hover{mix-
 <label for="frequency">عدد النسخ اليومية</label><select id="frequency"><option value="1">مرة واحدة</option><option value="2">كل 12 ساعة</option><option value="4">كل 6 ساعات</option><option value="24">كل ساعة</option></select>
 <button class="solid" type="submit">احسب المساحة المطلوبة</button><output id="result" aria-live="polite"></output>
 <p style="font-size:13px">تقدير لوجهة واحدة بحجم ثابت، دون ملفات التشغيل المؤقتة. تُجرى الحسابات داخل متصفحك.</p></form></section>
-<footer><a href="#home" class="brand"><img src="logo.svg" alt="">DumpCat</a><span>ARABIC EDITION · 1.9.0</span><a href="https://github.com/theweakestharrison/DumpCat">المشروع الأصلي ↗</a><a href="LICENSE.txt">Apache 2.0</a></footer>
+<footer><a href="#home" class="brand"><img src="logo.svg?v=orax" alt="">DumpCat</a><span>ARABIC EDITION · 1.9.0</span><a href="https://github.com/theweakestharrison/DumpCat">المشروع الأصلي ↗</a><a href="LICENSE.txt">Apache 2.0</a></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
