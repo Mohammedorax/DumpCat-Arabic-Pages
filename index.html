@@ -1,117 +1,61 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DumpCat العربية | النسخ الاحتياطي واستعادة قواعد البيانات</title>
-<meta name="description" content="جدولة النسخ الاحتياطي، والتحقق من سلامته واستعادة قواعد البيانات على خادمك مع DumpCat العربية.">
+<meta name="description" content="جدولة النسخ الاحتياطي والتحقق من النسخ واستعادة قواعد البيانات من لوحة عربية على خادمك. تصفّح لقطات البرنامج واحسب مساحة التخزين.">
 <link rel="icon" href="logo.svg?v=orax">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
-<style>
-:root{--paper:#f7f7f5;--ink:#1a3c2b;--rule:1px solid #3a3a3833;--mint:#9effbf;--coral:#ff8c69;--gold:#f4d35e;--mono:'JetBrains Mono','IBM Plex Sans Arabic',monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.75 'General Sans','IBM Plex Sans Arabic',Tahoma,sans-serif}
-.wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-a{color:inherit;text-decoration:none}header{position:fixed;inset:0 0 auto;z-index:3;background:var(--paper);border-bottom:var(--rule)}
-.wrap{width:min(1220px,92%);margin:auto;border-inline:var(--rule)}
-.bar,.brand,nav,.actions,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.bar,footer{direction:ltr;padding:16px 2.6%}.brand{gap:10px;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-1px}
-.mark{width:32px;height:32px;background:var(--ink);display:grid;place-items:center}.mark img{width:32px;height:32px}.brand img{filter:none;mix-blend-mode:normal;opacity:1}
-nav,.tag,small,.badge,.mock,.idx,footer{font:500 11px/1.65 var(--mono);letter-spacing:.095em;text-transform:uppercase}
-nav{gap:30px;font-size:10px}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
-.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;border:1px solid var(--ink);background:var(--paper);font:600 14px/1.5 'IBM Plex Sans Arabic',Tahoma;color:var(--ink);cursor:pointer;transition:background .16s ease-out,color .16s ease-out}
-.solid,.btn:hover,button:hover{background:var(--ink);color:white}.solid:hover{background:var(--mint);color:var(--ink)}
-section,.strip{border-bottom:var(--rule)}main{padding-top:72px}
-.hero{display:grid;grid-template-columns:1.12fr 1fr;direction:ltr;align-items:center;gap:4%;padding:6% 5%}
-.intro{direction:rtl;text-align:left}.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid #1a3c2b33;padding:4px 12px;background:var(--paper);font-size:10px;direction:ltr}
-.badge:before{content:'';width:8px;height:8px;background:var(--ink)}
-h1{font:700 clamp(64px,7.15vw,96px)/.93 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:32px 0 16px;direction:ltr}
-h2,h3,p{margin:0}.intro h2{font-size:clamp(29px,3vw,45px);line-height:1.4;letter-spacing:-.035em}
-.intro p{font:500 16px/1.9 var(--mono);margin:22px 0 30px;padding-left:20px;border-left:1px solid var(--ink);max-width:490px}
-.actions{justify-content:flex-start;direction:ltr;flex-wrap:wrap}.hero .btn{padding:14px 23px;direction:rtl}
-.plate{position:relative;aspect-ratio:1;display:grid;place-items:center;border:var(--rule);background:#f7f7f5c9}
-.plate>svg{width:96%;max-width:450px}.plate .tag{position:absolute;top:10px;left:12px}.plate .idx{position:absolute;bottom:10px;right:12px}
-.spin{transform-origin:225px 225px;animation:orbit 20s linear infinite}
-@keyframes orbit{to{transform:rotate(360deg)}}
-.plate:hover .spin,.paused .spin{animation-play-state:paused}
-.plate button{position:absolute;left:10px;bottom:10px;padding:2px 10px;font-family:var(--mono)}
-.strip{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);text-align:center;font:600 clamp(15px,1.6vw,22px) 'Space Grotesk',sans-serif}
-.strip span{padding:26px 4px;border-right:var(--rule)}.strip span:last-child{border:0}
-.heading{padding:54px 4% 28px;display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-.heading h2,.form h2{font-size:clamp(25px,3.1vw,44px);line-height:1.4}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3a3a3833;border-top:var(--rule)}
-article,.card,.form{background:var(--paper);padding:32px;min-width:0}
-article .tag{display:block;direction:ltr;border-left:4px solid var(--accent);padding-left:12px}
-h3{font-size:25px;margin:20px 0 6px}article p{color:#3d5045;min-height:66px}
-.mock{direction:ltr;margin-top:24px;padding:18px;border:var(--rule);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.chip{padding:3px 8px;background:var(--accent,var(--mint));color:#153421}
-.card{font:500 12px/1.65 var(--mono)}.card b{font:700 28px 'Space Grotesk',sans-serif}
-.card p{font-size:16px;line-height:1.85;margin:18px 0}.card .line:last-child{border-top:var(--rule);padding-top:18px;justify-content:flex-start}
-.avatar{background:var(--ink);color:white;padding:10px}.stars{font-size:10px;letter-spacing:2px}
-.note{background:var(--paper);border-top:var(--rule);padding:18px 4%;font-size:14px}
-#plan{padding:8% 4%}.form{position:relative;max-width:640px;margin:auto;border:var(--rule)}
-.corner{width:10px;height:10px;position:absolute;border:solid var(--ink);border-width:2px 0 0 2px;top:-1px;left:-1px}
-.corner:nth-child(2){left:auto;right:-1px;transform:rotate(90deg)}.corner:nth-child(3){top:auto;bottom:-1px;transform:rotate(-90deg)}.corner:nth-child(4){inset:auto -1px -1px auto;transform:rotate(180deg)}
-label{display:block;font:600 13px/2 var(--mono);margin-top:16px}
-select,input{display:block;width:100%;font:inherit;font-size:16px;background:white;color:inherit;border:var(--rule);border-radius:0;padding:10px}
-.form button{margin:20px 0 8px;width:100%;padding:13px}
-output{display:block;margin-top:12px;background:#e3f6e8;padding:14px;font-size:15px}output:empty{display:none}
-footer{flex-wrap:wrap;background:var(--paper);letter-spacing:.03em}
-footer img{width:32px;mix-blend-mode:luminosity;opacity:.9}footer img:hover{mix-blend-mode:normal;opacity:1}
-:focus-visible{outline:3px solid #c45d3d;outline-offset:3px}
-@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:55px 6% 30px}.intro{text-align:right}h1{text-align:right}.hero .actions{justify-content:flex-end}.plate{max-width:460px;width:100%;margin:auto}.grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip span{border-bottom:var(--rule)}.heading{flex-wrap:wrap}article p{min-height:0}}
-@media(max-width:520px){.bar .btn:not(.solid){display:none}.bar{gap:4px}.btn,.hero .btn{padding:10px 12px}.hero .actions{gap:8px}.form,article,.card{padding:22px}.mock{font-size:10px}.intro p{padding-left:10px}.heading{padding-top:35px}.tag,.idx{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.plate button{display:none}}
-</style></head>
+<link rel="stylesheet" href="style.css">
+</head>
 <body id="home">
-<svg aria-hidden="true" class="wall"><defs><pattern id="tiles" width="640" height="480" patternUnits="userSpaceOnUse"><rect width="640" height="480" fill="#f7f7f5"/><path d="M0 0H640V480H0Z M0 160H640M0 400H640M160 0V400M480 0V480M160 80H480M320 80V160M80 160V400M480 320H640M160 320H320V400M240 400V480M560 0V160" stroke="#3a3a38" stroke-opacity=".3" stroke-width=".5" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#tiles)"/></svg>
-<header><div class="bar wrap"><a class="brand" href="#home"><span class="mark"><img src="logo.svg?v=orax" alt=""></span>DumpCat</a>
-<nav><a href="#features">01. المزايا</a><a href="#checks">02. الاختبارات</a><a href="#plan">03. التخطيط</a></nav>
-<div class="actions"><a class="btn" href="#checks">نتائج الاختبار</a><a class="btn solid" href="#plan">خطّط للنسخ ↙</a></div></div></header>
-<main class="wrap"><section class="hero"><div class="intro"><span class="badge">V1.9.0 / ARABIC EDITION</span>
-<h1>DumpCat</h1><h2>انسخ بياناتك.<br>واختبر استعادتها.</h2>
-<p>جدول النسخ الاحتياطي لقواعد بياناتك من لوحة عربية على خادمك. استعد نسخة باسم جديد وقارنها بالأصل قبل أن تحتاج إليها.</p>
-<div class="actions"><a href="#features" class="btn solid">استكشف المزايا <span>↓</span></a><a href="#plan" class="btn">احسب مساحة التخزين</a></div></div>
-<div class="plate"><span class="tag">FIG. 01 / TOPOLOGY</span><span class="idx">DB → COPY → VERIFY</span>
-<svg viewBox="0 0 450 450" role="img" aria-label="مسارات النسخ والتخزين والتحقق حول قاعدة البيانات" fill="none" stroke="#1a3c2b">
-<defs><g id="disk"><path fill="#f7f7f5" d="M-72 0v34a72 23 0 0 0 144 0V0"/><ellipse rx="72" ry="23" fill="#f7f7f5"/><ellipse rx="55" ry="16" stroke-opacity=".4"/><path d="M-72 25a72 23 0 0 0 144 0M-49 19v32M49 19v32" stroke-opacity=".45"/><circle cx="29" cy="34" r="3" fill="#1a3c2b"/><circle cx="39" cy="32" r="3"/></g></defs>
-<circle cx="225" cy="225" r="198" stroke-opacity=".32"/><circle cx="225" cy="225" r="188" stroke-dasharray="1 6" stroke-width="6"/>
-<path d="M10 225H440M225 10V440M74 74L376 376M74 376L376 74" stroke-opacity=".16"/>
-<circle cx="225" cy="225" r="140" stroke-dasharray="5 6"/><circle cx="225" cy="225" r="106" stroke-opacity=".24"/>
-<g class="spin"><path d="M225 85V225L346.24 295M225 225L103.76 295" stroke-opacity=".2"/>
-<rect x="214" y="74" width="22" height="22" fill="#9effbf"/><rect x="335" y="284" width="22" height="22" fill="#ff8c69"/><rect x="93" y="284" width="22" height="22" fill="#f4d35e"/></g>
-<use href="#disk" x="225" y="256"/><use href="#disk" x="225" y="208"/><use href="#disk" x="225" y="160"/>
-<circle cx="225" cy="225" r="8" fill="#1a3c2b"/><path stroke="#9effbf" d="m221 225 3 3 5-6" stroke-width="1.7"/>
-<path d="M216 27h18M225 18v18M216 423h18M225 414v18M18 225h18M27 216v18M414 225h18M423 216v18"/></svg>
-<button id="motion" aria-label="إيقاف الحركة" aria-pressed="false">Ⅱ</button></div></section>
-<div class="strip"><span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span><span>MariaDB</span></div>
-<section id="features"><div class="heading"><h2>من الجدولة إلى الاستعادة</h2><span class="tag" dir="ltr">01 / CAPABILITIES</span></div>
-<div class="grid">
-<article style="--accent:var(--coral)"><span class="tag">01.A / Schedule</span><h3>موعد ثابت لكل قاعدة</h3><p>اختر قواعد البيانات التي تحتاج إلى نسخة يومية، وحدد توقيت التشغيل ومدة الاحتفاظ بالنسخ.</p><div class="mock">0 2 * * * <span class="chip">02:00 / DAILY</span></div></article>
-<article style="--accent:var(--mint)"><span class="tag">01.B / Storage</span><h3>أكثر من وجهة للنسخة</h3><p>احتفظ بنسخة محلية للاستعادة السريعة، وأرسل نسخة أخرى إلى تخزين سحابي مثل S3 أو Google Drive.</p><div class="mock">DATABASE → <span class="chip">LOCAL + S3</span></div></article>
-<article style="--accent:var(--gold)"><span class="tag">01.C / Verify</span><h3>تحقّق من سلامة الملفات</h3><p>فعّل التحقق بعد النسخ لاكتشاف تلف الملفات. راجع سجل المهمة لمعرفة أي نسخة تحتاج إلى إعادة المحاولة.</p><div class="mock">SHA-256 <span class="chip">CHECKSUM ✓</span></div></article>
-<article style="--accent:var(--coral)"><span class="tag">01.D / Restore</span><h3>استعد باسم مختلف</h3><p>جرّب الاستعادة في قاعدة منفصلة، ثم قارن الجداول والصفوف بالأصل قبل اعتماد النسخة.</p><div class="mock">SALES → SALES_TEST <span class="chip">NO OVERWRITE</span></div></article>
-</div></section>
-<section id="checks"><div class="heading"><h2>ماذا عاد بعد الاستعادة؟</h2><span class="tag" dir="ltr">02 / RESTORE TESTS</span></div>
-<div class="grid">
-<div class="card"><div class="line" dir="ltr"><b>SQL Server 2014</b><span class="chip">PASS</span></div>
-<p>استعدنا 100 عميل و1,000 فاتورة. تطابقت بصمات البيانات وبنية الجداول، واحتفظت الحقول العربية بمحتواها.</p>
-<div class="line" dir="ltr"><span class="avatar">SQL</span><span>COPY_ONLY / DBCC CHECKDB<br>SHA-256 · MATCH</span></div></div><div class="card"><div class="line" dir="ltr"><b>PostgreSQL 18.6</b><span class="chip">PASS</span></div>
-<p>استعدنا 100 عميل و1,000 فاتورة. تطابقت بصمات البيانات وبنية الجداول، واحتفظت الحقول العربية بمحتواها.</p>
-<div class="line" dir="ltr"><span class="avatar">PG</span><span>PG_DUMP / ZSTD<br>SHA-256 · MATCH</span></div></div>
-</div><div class="note">هذه نتائج اختبارين محليين ببيانات تجريبية. شمل اختبار SQL Server اتصالًا محليًا دون تشفير بسبب إصدار TLS القديم. لم يُختبر MySQL أو MariaDB في هذه الجولة.</div></section>
-<section id="plan"><form class="form" id="calc"><i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
-<span class="tag" dir="ltr">03 / CAPACITY PLANNER</span><h2>كم تحتاج من مساحة؟</h2>
-<p>أدخل حجم نسخة كاملة واحدة بعد الضغط.</p>
-<label for="size">حجم النسخة (GB)</label><input dir="ltr" id="size" type="number" required min="0.001" max="1000000" step="any" value="2.5">
-<label for="days">مدة الاحتفاظ بالأيام</label><input dir="ltr" type="number" required min="1" max="3650" value="30" id="days">
-<label for="frequency">عدد النسخ اليومية</label><select id="frequency"><option value="1">مرة واحدة</option><option value="2">كل 12 ساعة</option><option value="4">كل 6 ساعات</option><option value="24">كل ساعة</option></select>
-<button class="solid" type="submit">احسب المساحة المطلوبة</button><output id="result" aria-live="polite"></output>
-<p style="font-size:13px">تقدير لوجهة واحدة بحجم ثابت، دون ملفات التشغيل المؤقتة. تُجرى الحسابات داخل متصفحك.</p></form></section>
-<footer><a href="#home" class="brand"><img src="logo.svg?v=orax" alt="">DumpCat</a><span>ARABIC EDITION · 1.9.0</span><a href="https://github.com/theweakestharrison/DumpCat">المشروع الأصلي ↗</a><a href="LICENSE.txt">Apache 2.0</a></footer>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m2 5 8-1v7H2zm10-1.4L22 2v9H12zM2 13h8v7l-8-1zm10 0h10v9l-10-1.5z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="logo.svg?v=orax" alt="" width="49" height="49"><b dir="ltr">Dump<span>Cat</span></b></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="nav"><a href="#screens">صور البرنامج</a><a href="#features">المزايا</a><a href="#tests">اختبارات الاستعادة</a><a href="#plan">حاسبة التخزين</a></nav>
+<a class="btn small" href="#download">تحميل البرنامج <svg><use href="#down"/></svg></a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap lead">
+<div class="copy">
+<div class="tag"><i></i> النسخة العربية <bdi>v1.9.0</bdi></div>
+<h1>نسخ احتياطي <br><em>لقواعد بياناتك</em></h1>
+<p>جَدوِل النسخ التلقائي، وتحقّق من سلامة الملفات، واستعد بياناتك من لوحة تحكم عربية تعمل على خادمك.</p>
+<div class="actions"><a class="btn" href="#download"><svg><use href="#win"/></svg> تحميل لويندوز</a><button class="btn alt" id="browse">استعرض اللقطات <svg style="color:var(--red);width:17px"><use href="#zoom"/></svg></button></div>
+</div>
+<div class="showcase" id="screens">
+<svg class="orbits" viewBox="0 0 760 500" aria-hidden="true"><ellipse cx="380" cy="250" rx="320" ry="235" stroke-dasharray="4 7"/><path stroke="#0088f5" d="M30 236Q58 27 337 12l-17-9m17 9-15 11"/><path stroke="#ed1926" d="M729 245Q700 466 431 485l17 9m-17-9 14-12"/></svg>
+<div class="frame">
+<div class="toolbar"><div class="dots"><i></i><i></i><i></i></div><b id="screenName">لوحة التحكم</b><div><button id="theme" title="تبديل مظهر اللقطة" aria-label="عرض اللقطات الداكنة" aria-pressed="false"><svg><use href="#moon"/></svg></button><button id="zoomBtn" aria-label="تكبير اللقطة" title="تكبير"><svg><use href="#zoom"/></svg></button></div></div>
+<button id="shotBtn" aria-label="فتح الصورة بالحجم الكامل"><img src="dashboard.webp" alt="لوحة تحكم DumpCat العربية ببيانات تجريبية" width="1440" height="920" id="shot" fetchpriority="high"></button>
+</div>
+<div class="tabs" aria-label="لقطات البرنامج"><button data-page="dashboard" aria-pressed="true">لوحة التحكم</button><button data-page="jobs">المهام</button><button data-page="runs">النسخ</button><button data-page="restores">الاستعادة</button></div>
+</div></div></section>
+<div class="engines"><div class="wrap"><strong>قواعد البيانات المدعومة</strong><div dir="ltr"><b>SQL Server</b><b>PostgreSQL</b><b>MySQL</b><b>MariaDB</b></div></div></div>
+<section class="wrap block" id="features"><h2>من الجدولة إلى الاستعادة</h2>
+<div class="cards">
+<article><svg><use href="#calendar"/></svg><h3>جدولة النسخ</h3><p>حدّد قواعد البيانات ووقت التشغيل ومدة الاحتفاظ بكل نسخة.</p></article>
+<article><svg><use href="#db"/></svg><h3>وجهات تخزين متعددة</h3><p>احتفظ بنسخة محلية وأرسل نسخة أخرى إلى S3 أو Google Drive.</p></article>
+<article><svg><use href="#check"/></svg><h3>التحقق من الملفات</h3><p>فعّل التحقق بعد النسخ وراجع سجلّ كل عملية لمعرفة الملفات التي تحتاج إلى إعادة المحاولة.</p></article>
+<article><svg><use href="#cycle"/></svg><h3>استعادة باسم جديد</h3><p>استعد نسخة في قاعدة منفصلة وقارن بياناتها بالأصل دون الكتابة فوقه.</p></article></div></section>
+<section class="tint" id="tests"><div class="wrap block split"><div><h2>ماذا عاد بعد الاستعادة؟</h2><p>في كل اختبار محلي استعدنا بيانات 100 عميل و1,000 فاتورة. تطابقت بصمات البيانات وبنية الجداول، وبقي النص العربي سليمًا.</p>
+<small>استخدم اختبار SQL Server اتصالًا محليًا دون تشفير بسبب إصدار TLS القديم. لم تشمل هذه الجولة MySQL أو MariaDB. تعرض لقطات البرنامج بيانات تجريبية.</small></div>
+<div class="proof"><div><svg><use href="#check"/></svg><bdi>SQL Server 2014</bdi><span>تطابقت البيانات</span><code>COPY_ONLY · DBCC CHECKDB</code></div><div><svg><use href="#check"/></svg><bdi>PostgreSQL 18.6</bdi><span>تطابقت البيانات</span><code>pg_dump · Zstandard</code></div></div></div></section>
+<section class="wrap block split" id="plan"><div><h2>كم تحتاج من المساحة؟</h2><p>أدخل حجم نسخة كاملة بعد الضغط وحدّد عدد مرات النسخ ومدة الاحتفاظ لتقدير المساحة المطلوبة في وجهة واحدة.</p><small>يفترض الحساب ثبات حجم النسخ ولا يشمل مساحة الملفات المؤقتة أو نمو البيانات.</small></div>
+<form id="calc"><label>حجم النسخة (GB)<input required type="number" value="2.5" min="0.001" max="1000000" step="any" id="size"></label><label>أيام الاحتفاظ<input required type="number" min="1" max="3650" value="30" id="days"></label><label>تكرار النسخ<select id="frequency"><option value="1">يوميًا</option><option value="2">كل 12 ساعة</option><option value="4">كل 6 ساعات</option><option value="24">كل ساعة</option></select></label><output id="result" aria-live="polite"></output></form></section>
+<section class="wrap" id="download"><div><img src="logo.svg?v=orax" width="72" height="72" alt=""><div><h2>DumpCat العربية</h2><bdi>Windows x64 · v1.9.0</bdi></div></div>
+<p>سجّل الدخول إلى GitHub بحساب يملك صلاحية الوصول إلى المستودع الخاص. فك ضغط الحزمة وشغّل <bdi>Start-DumpCat.cmd</bdi> لفتح لوحة التحكم.</p>
+<div class="actions"><a class="btn" href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/download/v1.9.0-ar/DumpCat-1.9.0-ar-Windows-x64.zip"><svg><use href="#down"/></svg>حزمة ويندوز <bdi>11.6 MB</bdi></a><a class="btn alt" href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/download/v1.9.0-ar/DumpCat-Arabic.exe">ملف EXE فقط</a></div></section>
 </main>
-<script>
-const el=id=>document.getElementById(id);
-el('motion').onclick=function(){const paused=this.parentElement.classList.toggle('paused');this.textContent=paused?'▷':'Ⅱ';this.setAttribute('aria-pressed',String(paused));this.setAttribute('aria-label',paused?'تشغيل الحركة':'إيقاف الحركة')};
-function calculate(e){e.preventDefault();const count=el('days').valueAsNumber*Number(el('frequency').value),gb=count*el('size').valueAsNumber;el('result').textContent='عدد النسخ: '+count+'  ·  المساحة التقديرية: '+gb.toLocaleString('en-US',{maximumFractionDigits:3})+' GB'}
-el('calc').onsubmit=calculate;
-el('calc').oninput=()=>el('result').textContent='';
-</script></body></html>
+<footer class="wrap"><b>DumpCat · 1.9.0</b><a href="https://github.com/theweakestharrison/DumpCat">المشروع الأصلي</a><a href="LICENSE.txt">Apache 2.0</a><a href="#home">للأعلى ↑</a></footer>
+<dialog id="viewer"><div><button id="close" aria-label="إغلاق">×</button><b id="caption"></b><button id="prev" aria-label="السابقة">→</button><button id="next" aria-label="التالية">←</button></div><section><img id="large" alt=""></section></dialog>
+<script src="app.js"></script></body></html>

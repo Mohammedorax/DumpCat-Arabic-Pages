@@ -1,0 +1,33 @@
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[data-page]')], viewer=$('viewer');
+let current=0,dark=false;
+function show(i){
+ current=(i+tabs.length)%tabs.length;
+ const tab=tabs[current],title=tab.textContent,url=tab.dataset.page+(dark?'-dark':'')+'.webp';
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===current));
+ $('screenName').textContent=$('caption').textContent=title;
+ for(const img of [$('shot'),$('large')]){img.src=url;img.alt=title+' في DumpCat ببيانات تجريبية'}
+ $('theme').setAttribute('aria-pressed',dark);
+ $('theme').title=dark?'عرض اللقطات الفاتحة':'عرض اللقطات الداكنة';
+ $('theme').setAttribute('aria-label',$('theme').title);
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+$('theme').onclick=()=>{dark=!dark;show(current)};
+$('browse').onclick=$('shotBtn').onclick=$('zoomBtn').onclick=()=>{show(current);viewer.showModal()};
+$('close').onclick=()=>viewer.close();
+$('next').onclick=()=>show(current+1);
+$('prev').onclick=()=>show(current-1);
+viewer.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(current+(e.key==='ArrowLeft'?1:-1))}};
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+function calculate(){
+ const count=$('days').valueAsNumber*Number($('frequency').value),gb=count*$('size').valueAsNumber;
+ $('result').textContent=$('calc').checkValidity()?count.toLocaleString('en-US')+' نسخة ‌· '+gb.toLocaleString('en-US',{maximumFractionDigits:3})+' GB':'أدخل حجمًا موجبًا وعدد أيام صحيحًا من 1 إلى 3650.';
+}
+$('calc').oninput=calculate;
+$('calc').onsubmit=e=>{e.preventDefault();calculate()};
+calculate();
+
+const menu=$('menu');
+function displayMenu(open){menu.setAttribute('aria-expanded',open);$('nav').classList.toggle('open',open)}
+menu.onclick=()=>displayMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))displayMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')displayMenu(false)});
