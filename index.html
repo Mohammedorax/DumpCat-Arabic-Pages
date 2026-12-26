@@ -27,9 +27,9 @@
 <main>
 <section class="hero"><div class="wrap lead">
 <div class="copy">
-<div class="tag"><i></i> النسخة العربية <bdi>v1.9.0-ar.9</bdi></div>
+<div class="tag"><i></i> النسخة العربية <bdi>v2.0.0</bdi></div>
 <h1>نسخ احتياطي <br><em>لقواعد بياناتك</em></h1>
-<p>جَدوِل النسخ التلقائي، وتحقّق من سلامة الملفات، واستعد بياناتك من لوحة تحكم عربية تعمل على خادمك.</p>
+<p>تابع آخر نسخة لكل قاعدة، وراقب المساحة المتاحة، واختبر الاستعادة من تطبيق ويندوز بواجهة عربية.</p>
 <div class="actions"><a class="btn" href="#download"><svg><use href="#win"/></svg> تثبيت على ويندوز</a><button class="btn alt" id="browse">استعرض اللقطات <svg style="color:var(--red);width:17px"><use href="#zoom"/></svg></button></div>
 </div>
 <div class="showcase" id="screens">
@@ -43,19 +43,20 @@
 <div class="engines"><div class="wrap"><strong>قواعد البيانات المدعومة</strong><div dir="ltr"><b>SQL Server</b><b>PostgreSQL</b><b>MySQL</b><b>MariaDB</b></div></div></div>
 <section class="wrap block" id="features"><h2>من الجدولة إلى الاستعادة</h2>
 <div class="cards">
-<article><svg><use href="#calendar"/></svg><h3>جدولة النسخ</h3><p>حدّد قواعد البيانات ووقت التشغيل ومدة الاحتفاظ بكل نسخة.</p></article>
+<article><svg><use href="#calendar"/></svg><h3>جدولة النسخ</h3><p>حدّد قواعد البيانات وموعد النسخ. عند عودة المحرّك للعمل، يراجع المواعيد الفائتة.</p></article>
 <article><svg><use href="#db"/></svg><h3>وجهات تخزين متعددة</h3><p>احتفظ بنسخة محلية وأرسل نسخة أخرى إلى S3 أو Google Drive.</p></article>
-<article><svg><use href="#check"/></svg><h3>التحقق من الملفات</h3><p>فعّل التحقق بعد النسخ وراجع سجلّ كل عملية لمعرفة الملفات التي تحتاج إلى إعادة المحاولة.</p></article>
-<article><svg><use href="#cycle"/></svg><h3>استعادة باسم جديد</h3><p>استعد نسخة في قاعدة منفصلة وقارن بياناتها بالأصل دون الكتابة فوقه.</p></article></div></section>
-<section class="tint" id="tests"><div class="wrap block split"><div><h2>ماذا عاد بعد الاستعادة؟</h2><p>في كل اختبار محلي استعدنا بيانات 100 عميل و1,000 فاتورة. تطابقت بصمات البيانات وبنية الجداول، وبقي النص العربي سليمًا.</p>
-<small>استخدم اختبار SQL Server اتصالًا محليًا دون تشفير بسبب إصدار TLS القديم. لم تشمل هذه الجولة MySQL أو MariaDB. تعرض لقطات البرنامج بيانات تجريبية.</small></div>
-<div class="proof"><div><svg><use href="#check"/></svg><bdi>SQL Server 2014</bdi><span>تطابقت البيانات</span><code>COPY_ONLY · DBCC CHECKDB</code></div><div><svg><use href="#check"/></svg><bdi>PostgreSQL 18.6</bdi><span>تطابقت البيانات</span><code>pg_dump · Zstandard</code></div></div></div></section>
+<article><svg><use href="#check"/></svg><h3>حماية الإعدادات</h3><p>من أيقونة البرنامج بجانب الساعة، اضبط رمز قفل النافذة وصدّر إعداداتك في ملف مشفّر بكلمة مرور.</p></article>
+<article><svg><use href="#cycle"/></svg><h3>استعادة SQL Server</h3><p>جرّب الاستعادة باسم جديد. عند اختيار استبدال قاعدة موجودة، يحفظ البرنامج نسخة أمان منها ويتحقق منها أولًا.</p></article></div></section>
+<section class="tint" id="tests"><div class="wrap block split"><div><h2>كيف اختبرنا الاستعادة؟</h2><p>اختبرنا النسخ الكامل والتفاضلي على SQL Server واستعدنا بيانات تجريبية تضم 2,500 صنف و5,000 طلب. قارنّا محتوى خمسة جداول في الاتجاهين وتطابقت البيانات، بما فيها النصوص العربية.</p>
+<small>استخدم اختبار SQL Server اتصالًا محليًا دون تشفير بسبب إصدار TLS القديم. اقتصرت هذه الجولة على SQL Server. تعرض لقطات البرنامج بيانات تجريبية.</small></div>
+<div class="proof"><div><svg><use href="#check"/></svg><bdi>SQL Server 2014</bdi><span>تطابقت البيانات</span><code>FULL + DIFFERENTIAL</code></div><div><svg><use href="#check"/></svg><bdi>SQL Server</bdi><span>نجح فحص سلامة القاعدة</span><code>DBCC CHECKDB</code></div></div></div></section>
 <section class="wrap block split" id="plan"><div><h2>كم تحتاج من المساحة؟</h2><p>أدخل حجم نسخة كاملة بعد الضغط وحدّد عدد مرات النسخ ومدة الاحتفاظ لتقدير المساحة المطلوبة في وجهة واحدة.</p><small>يفترض الحساب ثبات حجم النسخ ولا يشمل مساحة الملفات المؤقتة أو نمو البيانات.</small></div>
 <form id="calc"><label>حجم النسخة (GB)<input required type="number" value="2.5" min="0.001" max="1000000" step="any" id="size"></label><label>أيام الاحتفاظ<input required type="number" min="1" max="3650" value="30" id="days"></label><label>تكرار النسخ<select id="frequency"><option value="1">يوميًا</option><option value="2">كل 12 ساعة</option><option value="4">كل 6 ساعات</option><option value="24">كل ساعة</option></select></label><output id="result" aria-live="polite"></output></form></section>
-<section class="wrap" id="download"><div><img src="logo.svg?v=orax" width="72" height="72" alt=""><div><h2>DumpCat العربية</h2><bdi>Windows x64 · v1.9.0-ar.9</bdi></div></div>
+<section class="wrap" id="download"><div><img src="logo.svg?v=orax" width="72" height="72" alt=""><div><h2>DumpCat العربية</h2><bdi>Windows x64 · v2.0.0</bdi></div></div>
 <p>اختر النسخة الخفيفة لمعظم الأجهزة. تستخدم WebView2 الموجود أو تنزّله تلقائيًا عند الحاجة. للتثبيت دون إنترنت اختر النسخة الكاملة التي تتضمن WebView2.</p><p>للتحديث، انتظر انتهاء مهام النسخ والاستعادة ثم اضغط «تحديث وفتح البرنامج». يغلق المثبّت النسخة السابقة تلقائيًا ويعيد فتح البرنامج مع الاحتفاظ ببياناتك وإعداداتك.</p>
-<div class="actions"><a class="btn" href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/download/v1.9.0-ar.9/Setup-Lite.exe"><svg><use href="#down"/></svg>الخفيفة · 12.4 MB</a><a class="btn alt" href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/download/v1.9.0-ar.9/Setup.exe"><svg><use href="#down"/></svg>الكاملة · 308 MB</a></div><a href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/tag/v1.9.0-ar.9">تفاصيل الإصدار</a></section>
+<details style="margin:20px auto;max-width:670px"><summary style="cursor:pointer">خيارات متقدمة لخدمة ويندوز ونسخ الأمان</summary><p>لتشغيل المحرّك قبل تسجيل الدخول، شغّل المثبّت كمسؤول باستخدام <bdi dir="ltr">Setup-Lite.exe --service</bdi> أو <bdi dir="ltr">Setup.exe --service</bdi>. يحتاج حساب الخدمة إلى صلاحيات قواعد البيانات ومجلدات النسخ. استخدم <bdi dir="ltr">--no-service</bdi> للعودة إلى وضع المستخدم.</p><p>تبقى نسخة الأمان بامتداد <bdi>.bak</bdi> في مجلد النسخ على خادم SQL Server بعد الاستبدال. احمِ المجلد وراجع هذه الملفات يدويًا قبل حذف أي منها.</p></details>
+<div class="actions"><a class="btn" href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/download/v2.0.0/Setup-Lite.exe"><svg><use href="#down"/></svg>الخفيفة · 12.5 MB</a><a class="btn alt" href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/download/v2.0.0/Setup.exe"><svg><use href="#down"/></svg>الكاملة · 307.7 MB</a></div><a href="https://github.com/Mohammedorax/DumpCat-Arabic/releases/tag/v2.0.0">تفاصيل الإصدار</a><details style="margin:20px auto 0;max-width:670px"><summary style="cursor:pointer">التحقق من ملفات التثبيت · SHA-256</summary><p>الملفان غير موقّعين بشهادة ناشر. لمقارنة بصمة الملف بعد التنزيل استخدم <bdi>Get-FileHash</bdi> في PowerShell.</p><p dir="ltr">Setup-Lite.exe<br><code style="overflow-wrap:anywhere">09DB157656BE48E93D345B6779BD900C8640D8B37D993600A61BFCE5079C0E76</code></p><p dir="ltr">Setup.exe<br><code style="overflow-wrap:anywhere">8023A588DAC61C0DEDC67E5B007E8AADCA016C66C58BBCBA60CD9C1EA681239C</code></p></details></section>
 </main>
-<footer class="wrap"><b>DumpCat · 1.9.0-ar.9</b><a href="https://github.com/theweakestharrison/DumpCat">المشروع الأصلي</a><a href="LICENSE.txt">Apache 2.0</a><a href="#home">للأعلى ↑</a></footer>
+<footer class="wrap"><b>DumpCat · 2.0.0</b><a href="https://github.com/theweakestharrison/DumpCat">المشروع الأصلي</a><a href="LICENSE.txt">Apache 2.0</a><a href="#home">للأعلى ↑</a></footer>
 <dialog id="viewer"><div><button id="close" aria-label="إغلاق">×</button><b id="caption"></b><button id="prev" aria-label="السابقة">→</button><button id="next" aria-label="التالية">←</button></div><section><img id="large" alt=""></section></dialog>
 <script src="app.js"></script></body></html>
