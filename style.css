@@ -43,3 +43,22 @@ dialog{padding:0;border:none;border-radius:15px;width:min(96vw,1440px);max-width
 
 body,.brand,.tag bdi,.engines b,code,input,button,select,output{font-family:var(--hazm)}.brand,.engines b{letter-spacing:normal}.copy h1{line-height:1.32}.brand b{font-weight:700}.copy p{line-height:1.85}
 nav a,.tabs button,.tag,.proof span,form label{font-weight:500}body{word-spacing:.05em}
+
+.tabs{flex-wrap:wrap}
+.tabs button{min-height:38px}
+.demo{font-size:14px;text-align:center;margin:10px 0 0;color:var(--muted)}
+.cards>article{display:flex;flex-direction:column;align-items:flex-start}
+.cards article p{margin-block-end:12px}
+.peek{display:inline-block;margin-top:auto;font:inherit;font-weight:600;color:#075db6;padding-block:5px;text-align:start}
+.peek:hover,.choices a:hover,#download details a:hover{text-decoration:underline;text-underline-offset:4px}
+.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.choices a{border:1px solid #ffffff70;border-radius:10px;padding:7px 16px;color:white}
+#download summary{font-weight:600;padding:7px;border-radius:8px}
+#download details[open]{background:#ffffff0c;border-radius:14px;padding:14px}
+#download details[open] summary{background:#ffffff12}
+#download details a{color:#abdbff;text-decoration:underline}
+#download details code{font-size:14px}
+#viewer img{background:#eef5ff}
+@media(max-width:1150px) and (min-width:1051px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.tabs button{min-height:40px}.choices{gap:7px}.choices a{font-size:14px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

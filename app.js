@@ -2,15 +2,30 @@ const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[da
 let current=0,dark=false;
 function show(i){
  current=(i+tabs.length)%tabs.length;
- const tab=tabs[current],title=tab.textContent,url=tab.dataset.page+(dark?'-dark':'')+'.webp';
+ const tab=tabs[current],title=tab.textContent,url=tab.dataset.page+(dark?'-dark':'')+'.webp?v=270';
  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===current));
  $('screenName').textContent=$('caption').textContent=title;
- for(const img of [$('shot'),$('large')]){img.src=url;img.alt=title+' في إصدار سابق ببيانات تجريبية'}
+ for(const img of [$('shot'),$('large')]){img.src=url;img.alt=title+' في OraxBAK 2.7.0 ببيانات تجريبية'}
  $('theme').setAttribute('aria-pressed',dark);
  $('theme').title=dark?'عرض اللقطات الفاتحة':'عرض اللقطات الداكنة';
  $('theme').setAttribute('aria-label',$('theme').title);
 }
-tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>show(i);
+ tab.onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  show(e.key==='Home'?0:e.key==='End'?tabs.length-1:i+(e.key==='ArrowLeft'?1:-1));
+  tabs[current].focus();
+ };
+});
+for(const link of document.querySelectorAll('[data-preview]')){
+ link.onclick=()=>{
+  show(tabs.findIndex(t=>t.dataset.page===link.dataset.preview));
+  viewer.showModal();
+ };
+}
+show(0);
 $('theme').onclick=()=>{dark=!dark;show(current)};
 $('browse').onclick=$('shotBtn').onclick=$('zoomBtn').onclick=()=>{show(current);viewer.showModal()};
 $('close').onclick=()=>viewer.close();
@@ -32,6 +47,10 @@ menu.onclick=()=>displayMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target))displayMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')displayMenu(false)});
 
-function showTransferHelp(){if(location.hash==='#transfer')$('transfer').open=true}
+function showTransferHelp(){
+ for(const id of ['transfer','integrity']){
+  if(location.hash==='#'+id)$(id).open=true;
+ }
+}
 window.addEventListener('hashchange',showTransferHelp);
 showTransferHelp();
