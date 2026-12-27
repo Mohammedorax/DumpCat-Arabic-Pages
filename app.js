@@ -5,7 +5,7 @@ function show(i){
  const tab=tabs[current],title=tab.textContent,url=tab.dataset.page+(dark?'-dark':'')+'.webp';
  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===current));
  $('screenName').textContent=$('caption').textContent=title;
- for(const img of [$('shot'),$('large')]){img.src=url;img.alt=title+' في DumpCat ببيانات تجريبية'}
+ for(const img of [$('shot'),$('large')]){img.src=url;img.alt=title+' في إصدار سابق ببيانات تجريبية'}
  $('theme').setAttribute('aria-pressed',dark);
  $('theme').title=dark?'عرض اللقطات الفاتحة':'عرض اللقطات الداكنة';
  $('theme').setAttribute('aria-label',$('theme').title);
@@ -31,3 +31,7 @@ function displayMenu(open){menu.setAttribute('aria-expanded',open);$('nav').clas
 menu.onclick=()=>displayMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target))displayMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')displayMenu(false)});
+
+function showTransferHelp(){if(location.hash==='#transfer')$('transfer').open=true}
+window.addEventListener('hashchange',showTransferHelp);
+showTransferHelp();
