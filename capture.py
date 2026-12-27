@@ -65,7 +65,7 @@ with sync_playwright() as pw:
             page.wait_for_timeout(450)
             body=page.locator('#content').inner_text()
             print(target,mode,body[:220],errors)
-            if target in ['dashboard','jobs','runs']: assert '2026-12-27' in body,body[:550]
+            if target in ['dashboard','jobs','runs']: assert ('2026-12-28' if target=='jobs' else '2026-12-27') in body,body[:550]
             if target=='runs':
                 assert 'مجدول' in body and 'SQL Server' in body
                 page.select_option('#f-method','mssql_native')
