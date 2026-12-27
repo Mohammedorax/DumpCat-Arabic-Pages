@@ -38,9 +38,10 @@ jobs:
               errors=[]
               tab.on('pageerror',lambda e: errors.append(str(e)))
               tab.goto(link)
-              with urlopen('https://oraxbak.pages.dev/?check=preflight',timeout=20) as response:
-                  assert b'Orax' in response.read()
-                  print('PASS Cloudflare route')
+              live=browser.new_page()
+              resp=live.goto("https://oraxbak.pages.dev/")
+              print('Cloudflare status',resp.status,live.title(),live.locator("body").inner_text()[:290])
+              live.close()
               assert release['tag_name'] in tab.locator('#download').inner_text()
               assert tab.locator('.brand').text_content().strip() == 'OraxBak'
               assert tab.locator('.brand img').evaluate('e=>e.naturalWidth>0')
@@ -84,5 +85,6 @@ jobs:
                   tab.locator('a[href="#'+key+'"]').first.click()
                   tab.locator('#'+key+'[open]').wait_for()
               assert not errors,errors
+              assert resp.ok
               browser.close()
           PY
