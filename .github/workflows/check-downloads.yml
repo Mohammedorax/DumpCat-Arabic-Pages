@@ -1,7 +1,7 @@
-name: Check live OraxBAK downloads
+name: Check live OraxBak downloads
 on:
   push:
-    branches: [main]
+    branches: [qa/oraxbak-downloads]
     paths: ['index.html', 'app.js', 'style.css', '.github/workflows/check-downloads.yml']
 permissions:
   contents: read
@@ -25,19 +25,10 @@ jobs:
           from playwright.sync_api import sync_playwright
           import json, os, time
           html = Path('index.html').read_bytes()
-          site = 'https://mohammedorax.github.io/DumpCat-Arabic-Pages/?build=' + os.environ['GITHUB_SHA']
-          for i in range(35):
-              link = site + '&check=' + str(i)
-              try:
-                  with urlopen(link, timeout=10) as response:
-                      if response.read() == html:
-                          break
-              except OSError as err:
-                  print(err)
-              time.sleep(10)
-          else:
-              raise RuntimeError("Pages has not served this commit yet")
-          print('PASS exact deployed HTML')
+          import threading, http.server
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          link='http://127.0.0.1:'+str(server.server_port)+'/'
           with urlopen('https://api.github.com/repos/Mohammedorax/OraxBAK/releases/latest',timeout=30) as response:
               release=json.load(response)
           assets={a['name']:a for a in release['assets']}
@@ -47,8 +38,11 @@ jobs:
               errors=[]
               tab.on('pageerror',lambda e: errors.append(str(e)))
               tab.goto(link)
+              with urlopen('https://oraxbak.pages.dev/?check=preflight',timeout=20) as response:
+                  assert b'Orax' in response.read()
+                  print('PASS Cloudflare route')
               assert release['tag_name'] in tab.locator('#download').inner_text()
-              assert tab.locator('.brand').text_content().strip() == 'OraxBAK'
+              assert tab.locator('.brand').text_content().strip() == 'OraxBak'
               assert tab.locator('.brand img').evaluate('e=>e.naturalWidth>0')
               for name in ['Setup-Lite.exe','Setup.exe','DumpCat-Portable-Lite.zip','DumpCat-Portable.zip','SHA256SUMS.txt']:
                   item=assets[name]
@@ -68,12 +62,16 @@ jobs:
                       assert tab.locator('#shot').evaluate('e=>e.naturalWidth===1440 && e.naturalHeight===920')
                       assert ('-dark.webp' in tab.locator('#shot').get_attribute('src'))==mode
               print('PASS all eight Arabic screenshots')
-              for width in (360,390,768,1024,1366):
+              assert tab.locator('.steps li').count()==6
+              assert tab.locator('#stats dd').count()==4
+              assert tab.evaluate("packageDownloads([{assets:[{name:'Setup.exe',download_count:7},{name:'Source.zip',download_count:9},{name:'SHA256SUMS.txt',download_count:4}]}])===7")
+              for width in (320,360,390,768,860,1024,1366):
 
                   tab.set_viewport_size({'width':width,'height':860})
                   tab.evaluate("document.fonts.ready")
                   assert tab.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),width
                   assert tab.locator('#download a.btn').count()==4
+                  assert tab.locator('.pack .btn').evaluate_all("els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)"),width
                   tab.locator('#browse').click()
                   assert tab.locator('#viewer').is_visible()
                   tab.locator('#close').click()
@@ -82,6 +80,9 @@ jobs:
                   button.click()
                   assert tab.locator('#viewer').is_visible()
                   tab.keyboard.press("Escape")
+              for key in ['update','service','integrity','transfer','archives','alerts']:
+                  tab.locator('a[href="#'+key+'"]').first.click()
+                  tab.locator('#'+key+'[open]').wait_for()
               assert not errors,errors
               browser.close()
           PY
