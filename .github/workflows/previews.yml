@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Mohammedorax/OraxBAK
-          ref: fc28c78818d0abc165762da5d817585618ab87f3
+          ref: 72fd9c952a6881ea5cf381b4ca148e2823a048b9
           path: source
           persist-credentials: false
       - run: python -m pip install playwright==1.55.0

@@ -32,6 +32,16 @@ data={
  '/jobs':[dict(job=j,last_run=r,next_run=dict(at=j['next_at'],type='full')) for j,r in zip(jobs,runs)],
  '/runs':dict(items=runs,total=len(runs)), '/restores':dict(items=[],total=6)
 }
+def format_dates(item):
+    if isinstance(item, dict):
+        for key,value in item.items():
+            if (key.endswith('_at') or key=='at') and isinstance(value,int) and value>1000000000 and item is not stats:
+                item[key]=datetime.fromtimestamp(value,timezone.utc).isoformat()
+            else:
+                format_dates(value)
+    elif isinstance(item, list):
+        for value in item: format_dates(value)
+format_dates(data)
 def route(r):
     u=urlparse(r.request.url)
     if u.hostname!='localhost': return r.abort()
@@ -55,6 +65,12 @@ with sync_playwright() as pw:
             page.wait_for_timeout(450)
             body=page.locator('#content').inner_text()
             print(target,mode,body[:220],errors)
+            if target in ['dashboard','jobs','runs']: assert '2026-12-27' in body,body[:550]
+            if target=='runs':
+                assert 'مجدول' in body and 'SQL Server' in body
+                page.select_option('#f-method','mssql_native')
+                page.wait_for_timeout(220)
+            if target=='jobs': assert 'الاحتفاظ بآخر' in body
             assert len(body)>130 and 'undefined' not in body and 'NaN' not in body and not errors
             assert page.evaluate('document.documentElement.dir')=='rtl'
             shot=page.screenshot(animations='disabled')
