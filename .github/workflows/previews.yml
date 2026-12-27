@@ -1,0 +1,52 @@
+name: Render Arabic OraxBAK 2.7.0 previews
+on:
+  push:
+    branches: [qa/oraxbak-270-previews]
+    paths: [capture.py, .github/workflows/previews.yml]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Mohammedorax/OraxBAK
+          ref: fc28c78818d0abc165762da5d817585618ab87f3
+          path: source
+          persist-credentials: false
+      - run: python -m pip install playwright==1.55.0
+      - run: python -u capture.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: previews
+          path: output/*.webp
+          if-no-files-found: error
+          retention-days: 2
+  save:
+    needs: render
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: previews
+          path: output
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for name in dashboard jobs runs restores; do
+            for mode in '' '-dark'; do
+              file="$name$mode.webp"
+              cp "output/$file" "$file"
+              git add -- "$file"
+            done
+          done
+          git commit -m 'Capture eight Arabic views of the tested Windows UI with sample records'
+          git push origin HEAD:refs/heads/qa/oraxbak-270-previews
